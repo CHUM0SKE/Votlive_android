@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unpack project
+        run: unzip -q VOTLive.zip
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,9 +24,10 @@ jobs:
           gradle-version: "8.10.2"
 
       - name: Build debug APK
+        working-directory: VOTLive
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
           name: VOTLive-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: VOTLive/app/build/outputs/apk/debug/*.apk
